@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="description" content="愿今夜的星光，照亮你每一个心愿。">
+<script>
+/* ═══════════════  圣诞卡配置 · 只改这里  ═══════════════
+   默认媒体可填同目录文件名或完整 data: 地址，例如 ["1.jpg","2.png"] 和 "冬天.mp3"。
+   Hexo 文章固定链接为 christmas/。素材和手势模型使用同目录相对路径。
+   内置媒体会随贺卡分发。收件人从本机另选的媒体只用于本次浏览。
+*/
+const defaultPhotos = ["./media/001-apple.jpg", "./media/002-photo.jpg", "./media/003-photo.jpg", "./media/004-photo.png", "./media/005-photo.png", "./media/006-photo.png", "./media/007-photo.png", "./media/008-photo.png", "./media/009-photo.png", "./media/010-photo.png"];
+const defaultBgm    = "./media/music.mp3";
+const blessing      = "愿今夜的星光，照亮你每一个心愿。";
+const particleCount = 24500;
+const themeName     = "何嘉琳圣诞快乐";
+const holidayTitle  = "Merry Christmas";
+/* ═══════════════  以上为全部可修改项  ═══════════════ */
+</script>
+<title>致美腻的何女士</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06070b">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<link rel="license" href="./credits.txt">
+
+<link rel="stylesheet" href="./card.css?v=apple2">
+</head>
+<body>
+
+<svg aria-hidden="true" style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg">
+<symbol id="i-photo" viewBox="0 0 24 24"><rect x="2.4" y="2.4" width="19.2" height="19.2" rx="4.7"/><circle cx="8" cy="8.3" r="2.3"/><path d="M3.6 19l5.3-5.4q1.1-1.1 2.2 0l1.6 1.5 4.6-5q1.1-1 2.1.1l2.2 2.3"/></symbol>
+<symbol id="i-music" viewBox="0 0 24 24"><path d="M8.1 18.1V5.8L21 2.4v12.3M8.1 10l12.9-3.4"/><ellipse cx="5.1" cy="18.6" rx="3.1" ry="2.6"/><ellipse cx="18" cy="15.2" rx="3.1" ry="2.6"/></symbol>
+<symbol id="i-play" viewBox="0 0 20 20"><path d="m4.9 1.4 13 8.6-13 8.6z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-pause" viewBox="0 0 20 20"><path d="M6 3v14m8-14v14" stroke-width="3.4"/></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24"><path d="M2.3 9H6l5.7-5.3v16.6L6 15H2.3zM15 7.7q4.5 4.3 0 8.6m3.1-11.7q7.5 7.4 0 14.8"/></symbol>
+<symbol id="i-silent" viewBox="0 0 24 24"><path d="M2.3 9H6l5.7-5.3v16.6L6 15H2.3zM16.2 9.1l5.6 5.8m0-5.8-5.6 5.8"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24"><rect x="1.4" y="5" width="14.7" height="14" rx="3"/><path d="m16.1 10 6.5-4v12l-6.5-4z"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M5.5 5.5l13 13m0-13-13 13"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="m9 4.5 7.5 7.5L9 19.5"/></symbol>
+</svg>
+<main id="scene" aria-label="金色粒子圣诞树。拖动旋转，双击散开或聚拢。">
+  <div id="dustLight"></div><canvas id="sky"></canvas><canvas id="world"></canvas>
+  <img id="still" alt="金色星光圣诞树" src="./still.webp">
+  <div id="star"><svg viewBox="0 0 100 100" aria-hidden="true">
+    <path fill="#fff3b4" d="M50 2 61 36 98 36 68 57 80 93 50 71 20 93 32 57 2 36 39 36Z"/>
+    <path fill="#ffca58" d="M50 2 50 51 39 36ZM98 36 50 51 61 36ZM80 93 50 51 68 57ZM20 93 50 51 50 71ZM2 36 50 51 32 57Z"/>
+    <path fill="#ed971f" d="M50 51 98 36 68 57ZM50 51 20 93 32 57Z"/>
+    <path fill="#fffbd9" d="M50 2 61 36 50 51ZM50 51 80 93 50 71Z"/>
+  </svg></div>
+</main>
+<div id="openTip">正在点亮圣诞树… 若画面停留在这里，请用 Safari 或系统浏览器打开网页链接。</div>
+<header>
+  <h1 class="brand"><svg viewBox="0 0 36 49" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M18 2v10m-5-5h10M18 11l-9 13 6-2.5L4.8 34l9-3.4L1 42l17-5.4L35 42 22.2 30.6l9 3.4L21 21.5l6 2.5L18 11Zm0 25.6V48M6 14v7m-3.5-3.5h7M31 10v7m-3.5-3.5h7"/></svg><span id="name">何嘉琳圣诞快乐</span></h1>
+  <div class="actions">
+    <button class="action pill" id="selectPhotos" aria-label="查看相册" title="查看相册"><svg class="ico"><use href="#i-photo"/></svg><span>相册</span></button>
+    <div class="pill music" id="musicBox">
+      <button class="audioKey" id="play" title="播放音乐" aria-label="播放音乐"><svg class="ico"><use href="#i-play"/></svg><span id="playText">播放</span></button>
+      <i class="sep"></i>
+      <button class="audioKey" id="mute" title="静音" aria-label="静音"><svg class="ico"><use href="#i-sound"/></svg></button>
+    </div>
+    <div id="extra">
+      <button class="pill" id="extraKey" aria-label="本机选项" aria-expanded="false" aria-controls="localOptions" title="本机选项"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>
+      <div id="localOptions" hidden>
+        <button id="addPhotos"><svg class="ico"><use href="#i-photo"/></svg>添加本机照片</button>
+        <button id="selectMusic"><svg class="ico"><use href="#i-music"/></svg>更换本机音乐</button>
+        <p>这里的更改只在本次浏览时有效。重新打开链接即可恢复原贺卡。</p>
+      </div>
+    </div>
+  </div>
+</header>
+<section id="controls" aria-label="点按或用手势控制">
+  <div id="guide">
+    <button class="row" id="fist" aria-label="握拳，聚拢成树"><svg class="ico" viewBox="0 0 32 32"><path d="M6 14V9.4a2.55 2.55 0 0 1 5.1 0v3.4-6a2.6 2.6 0 0 1 5.2 0v5.5-4.8a2.6 2.6 0 0 1 5.2 0v6.3-4.3a2.6 2.6 0 0 1 5.2 0v9.2c0 6.3-4 10-10.7 10-5.4 0-9.1-2.9-10.4-6.7l-1.2-4.1c-.8-2.9.3-4.7 2.7-4.7h6.1c4 0 3.4 4.5.3 4.5H9.3s4.6.3 5.1 4.3M16.3 12.3c0 3.6 5.2 3.7 5.2 0 0 3.6 5.2 3.7 5.2.4"/></svg><b>握拳</b><span>聚拢成树</span></button>
+    <button class="row" id="palm" aria-label="张掌，散作星尘"><svg class="ico" viewBox="0 0 32 32"><path d="M9 18 9 7.5a2 2 0 0 1 4.2 0V16 4.4a2.1 2.1 0 0 1 4.2 0V16 5.8a2.1 2.1 0 0 1 4.2 0V17 10a2.1 2.1 0 0 1 4.2 0v10c0 6-3.6 10-9 10-4.6 0-7.4-2.3-9.3-5.2l-4.7-7.3c-1.7-3.2 1.4-5 3.4-2.8L9 18Z"/></svg><b>张掌</b><span>散作星尘</span></button>
+    <button class="row" id="pinch" aria-label="捏合，放大照片"><svg class="ico" viewBox="0 0 32 32"><path d="M13 29 5.1 18.8c-2.6-3.4.4-5.7 2.9-3.6l5 4-2.6-13c-.6-3.5 3.5-4.1 4.4-.6l2.4 9.1 3.1-3.4c3.8-3.6 7.1-1.5 6.3 3.6-.8 5.6-4.3 10.5-7.3 14.1M3 8.5l3.1 1M5.2 3.1l2 2M2.4 13l2.3-.2"/></svg><b>捏合</b><span>放大照片</span></button>
+    <button class="row" id="wave" aria-label="挥手，左右旋转"><svg class="ico" viewBox="0 0 32 32"><path d="M2 16h28M9 9l-7 7 7 7m14-14 7 7-7 7"/></svg><b>挥手</b><span>左右旋转</span></button>
+  </div>
+  <button id="camera" aria-pressed="false" title="可选。相机画面仅在本机处理"><svg class="ico"><use href="#i-cam"/></svg><span>开启手势</span></button>
+  <p id="touchHelp">拖动旋转 · 双击散开</p>
+</section>
+<footer><div class="english"><i class="line"></i><span id="holiday">Merry Christmas</span><i class="line"></i></div><p id="blessing">愿今夜的星光，照亮你每一个心愿。</p></footer>
+<input type="file" id="pictures" hidden accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.heic,.heif" multiple>
+<input type="file" id="sound" hidden accept="audio/mpeg,.mp3">
+<audio id="bgm" loop playsinline preload="none"></audio>
+<button id="album" class="mini" hidden aria-label="打开相册"><img id="cover" src="./media/001-apple.jpg" alt="手捧红苹果的照片"><span>相册 · 10 张</span></button>
+<div id="camView" hidden><video id="feed" autoplay playsinline webkit-playsinline="true" x5-playsinline="true" muted disablepictureinpicture></video><div class="previewText" id="handLabel">请举手</div></div>
+<section id="viewer" role="dialog" aria-modal="true" aria-label="圣诞相册" hidden>
+  <button id="close" class="round" aria-label="关闭照片"><svg class="ico"><use href="#i-x"/></svg></button>
+  <div id="frame"><img id="photo" alt="圣诞照片" draggable="false"></div>
+  <div class="nav"><button id="prev" class="round step" aria-label="上一张"><svg class="ico" style="transform:rotate(180deg)"><use href="#i-next"/></svg></button><span id="fraction"></span><button id="next" class="round step" aria-label="下一张"><svg class="ico"><use href="#i-next"/></svg></button></div>
+</section>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<div id="alertBox" role="alertdialog" aria-modal="true" aria-labelledby="alertTitle" hidden><div class="panel"><h2 id="alertTitle"></h2><p id="reason"></p><p>不用摄像头也能玩。点「握拳」聚拢，点「张掌」散开，点「捏合」看照片，左右拖动旋转。</p><button id="dismiss">继续触控</button></div></div>
+
+<script src="./three.min.js"></script>
+
+
+<script src="./card.js?v=apple2"></script>
+</body></html>
+
