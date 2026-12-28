@@ -10,7 +10,7 @@
    Hexo 文章固定链接为 christmas/。素材和手势模型使用同目录相对路径。
    内置媒体会随贺卡分发。收件人从本机另选的媒体只用于本次浏览。
 */
-const defaultPhotos = ["./media/001-apple.jpg", "./media/002-photo.jpg", "./media/003-photo.jpg", "./media/004-photo.png", "./media/005-photo.png", "./media/006-photo.png", "./media/007-photo.png", "./media/008-photo.png", "./media/009-photo.png", "./media/010-photo.png"];
+const defaultPhotos = ["./media/001-apple.jpg", "./media/002-photo.jpg", "./media/003-photo.jpg", "./media/004-photo.png", "./media/005-photo.png", "./media/006-photo.png", "./media/007-photo.png", "./media/008-photo.png", "./media/009-photo.png", "./media/010-photo.png", "./memories/images/wheel/02-wheel.jpg", "./memories/images/album/new-02.jpg", "./memories/images/album/new-03.jpg"];
 const defaultBgm    = "./media/music.mp3";
 const blessing      = "愿今夜的星光，照亮你每一个心愿。";
 const particleCount = 24500;
@@ -28,6 +28,7 @@ const holidayTitle  = "Merry Christmas";
 <link rel="license" href="./credits.txt">
 
 <link rel="stylesheet" href="./card.css?v=apple2">
+<link rel="stylesheet" href="./memories/memories.css?v=winter1">
 </head>
 <body>
 
@@ -86,7 +87,8 @@ const holidayTitle  = "Merry Christmas";
 <input type="file" id="pictures" hidden accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.heic,.heif" multiple>
 <input type="file" id="sound" hidden accept="audio/mpeg,.mp3">
 <audio id="bgm" loop playsinline preload="none"></audio>
-<button id="album" class="mini" hidden aria-label="打开相册"><img id="cover" src="./media/001-apple.jpg" alt="手捧红苹果的照片"><span>相册 · 10 张</span></button>
+<button id="album" class="mini" hidden aria-label="打开相册"><img id="cover" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="当前相册封面"><span>相册</span></button>
+<button id="memoriesEntry" type="button" aria-label="♡ 冬日回忆" title="♡ 冬日回忆"><svg class="wm-entry-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 5.8c-1.8-1.8-4.6-1.6-6.3.3L12 8.7l-2.4-2.6C7.9 4.2 5.1 4 3.3 5.8c-1.9 1.9-1.8 5 .2 7L12 21l8.5-8.2c2-2 2.1-5.1.2-7Z"/></svg><span>冬日回忆</span></button>
 <div id="camView" hidden><video id="feed" autoplay playsinline webkit-playsinline="true" x5-playsinline="true" muted disablepictureinpicture></video><div class="previewText" id="handLabel">请举手</div></div>
 <section id="viewer" role="dialog" aria-modal="true" aria-label="圣诞相册" hidden>
   <button id="close" class="round" aria-label="关闭照片"><svg class="ico"><use href="#i-x"/></svg></button>
@@ -99,6 +101,7 @@ const holidayTitle  = "Merry Christmas";
 <script src="./three.min.js"></script>
 
 
-<script src="./card.js?v=apple2"></script>
+<script src="./card.js?v=winter2"></script>
+<script src="./memories/memories.js?v=winter1"></script>
 </body></html>
 

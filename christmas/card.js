@@ -224,7 +224,7 @@ function resize(){
 let prev=0,prevSnow=-1000;
 function tick(ms){
   requestAnimationFrame(tick);
-  if(document.hidden||ms-prev<(mobile||soft?30:13))return;
+  if(document.hidden||document.body.classList.contains('memoriesOpen')||ms-prev<(mobile||soft?30:13))return;
   const dt=Math.min(.06,(ms-prev)/1000||.016);prev=ms;
   state.time+=dt;let t=state.time;
   state.spread+=(state.goal-state.spread)*(1-Math.exp(-dt*3.2));
@@ -236,19 +236,35 @@ function tick(ms){
   if(soft)draw2D(t);else try{draw3D(t)}catch(e){console.warn(e);use2D()}
 }
 // 本地相册。使用对象 URL，只有当前大图和封面需要解码。
-const photos=[],viewer=$('viewer'),photo=$('photo'),album=$('album');
+const photos=[],viewer=$('viewer'),photo=$('photo'),album=$('album'),cover=$('cover');
+const coverStorageKey='wmsir.christmas.album.cover.v2';
 let photoIndex=0,returnFocus=null,swipeStart=null;
+function persistCover(){
+  try{if(photos[photoIndex]&&/^(\.\/|\/)/.test(photos[photoIndex]))localStorage.setItem(coverStorageKey,photos[photoIndex])}catch(_){}
+}
+function chooseInitialCover(){
+  let previous=null;
+  try{previous=localStorage.getItem(coverStorageKey)}catch(_){}
+  let choices=photos.map((_,index)=>index);
+  if(choices.length>1)choices=choices.filter(index=>photos[index]!==previous);
+  if(!choices.length)return;
+  let pick=0;
+  try{const n=new Uint32Array(1);crypto.getRandomValues(n);pick=n[0]%choices.length}catch(_){pick=Math.floor(Math.random()*choices.length)}
+  photoIndex=choices[pick];
+  persistCover();
+}
 function syncAlbum(){
   album.hidden=!photos.length;
   if(!photos.length)return;
-  // 预置相册的封面固定为首张。翻页只切换大图。
-  const cover=$('cover');
-  if(cover.getAttribute('src')!==photos[0])cover.src=photos[0];
+  // 缩略图始终跟随当前照片；初始化时选择随机位置，之后保留最后浏览位置。
+  if(cover.getAttribute('src')!==photos[photoIndex])cover.src=photos[photoIndex];
+  cover.alt='当前相册封面，第 '+(photoIndex+1)+' 张';
   album.querySelector('span').textContent='相册 · '+photos.length+' 张';
 }
-function openPhoto(index=0){
+function openPhoto(index=photoIndex){
   if(!photos.length){toast('点右上角「…」可添加本机照片');return}
   photoIndex=(index+photos.length)%photos.length;
+  syncAlbum();persistCover();
   if(viewer.hidden)returnFocus=document.activeElement;
   const frame=$('frame');frame.style.animation='none';viewer.hidden=false;
   photo.setAttribute('aria-busy','true');frame.classList.add('loading');
@@ -262,7 +278,7 @@ function openPhoto(index=0){
 }
 function closePhoto(){
   if(viewer.hidden)return;
-  photoIndex=0;swipeStart=null;viewer.hidden=true;photo.removeAttribute('src');if(returnFocus&&returnFocus.focus)returnFocus.focus();
+  swipeStart=null;viewer.hidden=true;photo.removeAttribute('src');if(returnFocus&&returnFocus.focus)returnFocus.focus();
 }
 function showNext(){openPhoto(photoIndex+1)}
 function showPrev(){openPhoto(photoIndex-1)}
@@ -302,7 +318,7 @@ function localMedia(s){
   if(typeof s!=='string'||!s.trim())return false;
   return /^(data:(image|audio)\/|blob:)/i.test(s)||!/^([a-z]+:|[\\/]{2})/i.test(s.trim());
 }
-photos.push(...defaultPhotos.filter(localMedia));syncAlbum();
+photos.push(...defaultPhotos.filter(localMedia));chooseInitialCover();syncAlbum();
 const audio=$('bgm');let musicUrl='';
 function icon(id,symbol,label){
   $(id).querySelector('use').setAttribute('href','#i-'+symbol);$(id).setAttribute('aria-label',label);$(id).title=label;
@@ -356,7 +372,7 @@ function endDrag(){
   }else lastTap={time:now,x:p.x,y:p.y};
 }
 if(window.PointerEvent){
-  scene.onpointerdown=e=>{if(!e.isPrimary||e.button!==0)return;startDrag(e.clientX,e.clientY);if(scene.setPointerCapture){try{scene.setPointerCapture(e.pointerId)}catch(_){}}};
+  scene.onpointerdown=e=>{if(!e.isPrimary||e.button!==0||document.body.classList.contains('memoriesOpen'))return;startDrag(e.clientX,e.clientY);if(scene.setPointerCapture){try{scene.setPointerCapture(e.pointerId)}catch(_){}}};
   scene.onpointermove=e=>{if(e.isPrimary)moveDrag(e.clientX,e.clientY)};
   scene.onpointerup=e=>{if(e.isPrimary)endDrag()};
   scene.onpointercancel=()=>{pointer=null;lastTap=null};
@@ -368,6 +384,7 @@ if(window.PointerEvent){
 }
 $('dismiss').onclick=()=>{$('alertBox').hidden=true;$('camera').focus()};
 document.addEventListener('keydown',e=>{
+  if(document.body.classList.contains('memoriesOpen'))return;
   if(!$('alertBox').hidden){if(e.key==='Escape')$('dismiss').click();return}
   if(!viewer.hidden){if(e.key==='Escape')closePhoto();else if(e.key==='ArrowLeft')showPrev();else if(e.key==='ArrowRight')showNext();return}
   if(e.key==='ArrowLeft')rotate(-1);
@@ -585,6 +602,9 @@ async function readCamera(token){
   if(token===sequence)rafCam=requestAnimationFrame(()=>readCamera(token));
 }
 camButton.onclick=()=>{if(camState==='off')startCam();else stopCam()};
+window.addEventListener('wmsir:memories-open',()=>{
+  toggleOptions(false);if(camState!=='off')stopCam();pointer=null;lastTap=null;
+});
 window.addEventListener('pagehide',()=>{if(camState!=='off')stopCam();audio.pause()});
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden&&(camState==='active'||camState==='init')){stopCam();toast('相机已关闭，点「开启手势」可恢复')}
