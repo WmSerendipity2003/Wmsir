@@ -146,8 +146,10 @@ body.memoriesOpen header,body.memoriesOpen #controls,body.memoriesOpen footer,bo
 .wm-lightbox-count{position:absolute;bottom:max(18px,calc(env(safe-area-inset-bottom) + 14px));left:50%;transform:translateX(-50%);color:#cbbdA7;font:13px Georgia,serif;letter-spacing:.15em;font-variant-numeric:tabular-nums}
 
 @media(max-aspect-ratio:10/11),(max-width:670px) and (orientation:portrait){
-  #memoriesEntry{left:calc(var(--left) + clamp(126px,35vw,150px));right:auto;top:calc(var(--top) + var(--edge) + 59px);bottom:auto;height:39px;padding:0 12px;gap:6px;font-size:12px}
+  #memoriesEntry{left:auto;right:var(--left);top:calc(var(--top) + var(--edge) + 57px);bottom:auto;height:50px;padding:0 14px;gap:7px;font-size:12px}
   #memoriesEntry .wm-entry-icon{width:17px;height:17px}
+  /* 手掌预览排在上方按钮之下，避免占用右侧回忆入口。 */
+  #camView{top:calc(var(--top) + var(--edge) + 122px)}
 }
 @media(max-width:720px){
   .wm-toolbar{top:max(13px,calc(env(safe-area-inset-top) + 9px));left:max(13px,calc(env(safe-area-inset-left) + 10px))}
@@ -173,9 +175,12 @@ body.memoriesOpen header,body.memoriesOpen #controls,body.memoriesOpen footer,bo
   .wm-lightbox-round{width:42px;height:42px;background:#101620e8}
 }
 @media(max-width:370px){
-  #memoriesEntry{left:calc(var(--left) + 116px);padding:0 10px;font-size:11px}
+  #memoriesEntry{left:auto;right:var(--left);padding:0 8px;gap:4px;font-size:11px}
   .wm-gallery--mosaic{gap:9px}
   .wm-ending-line{font-size:16px}
+}
+@media(max-width:330px){
+  #album{gap:5px;padding-right:8px;font-size:11px}
 }
 @media(max-height:565px) and (orientation:landscape){
   #memoriesEntry{bottom:calc(var(--safe) + 4vh);height:36px;font-size:13px}
