@@ -1,0 +1,271 @@
+/* 首页花束视频背景：仅由 body.home-flowers 启用，不影响其他页面。 */
+body.home-flowers .header-inner {
+  height: 100vh !important;
+  height: 100dvh !important;
+  max-height: none !important;
+}
+
+body.home-flowers #banner.flowers-banner {
+  height: 100%;
+  min-height: 100%;
+  overflow: hidden;
+  cursor: default;
+  background: #fff !important;
+  filter: none !important;
+  transform: none !important;
+}
+
+/* JS 执行前也先显示同一末帧封面，避免旧背景闪屏。 */
+body.home-flowers #banner.flowers-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: #fff url("./flowers-poster.webp") center / contain no-repeat;
+  pointer-events: none;
+}
+
+body.home-flowers #banner.flowers-banner > .full-bg-img {
+  display: none !important;
+}
+
+body.home-flowers .flowers-experience {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #fff;
+  color: #aaa;
+}
+
+.flowers-frame {
+  position: relative;
+  flex: none;
+  width: min(100%, 56.25vh);
+  height: min(100%, 177.7778vw);
+  overflow: hidden;
+  background: #fff;
+}
+
+.flowers-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #fff;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.flowers-trigger {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.flowers-trigger:focus-visible {
+  outline: 2px solid rgba(156, 156, 156, .72);
+  outline-offset: -7px;
+}
+
+.flowers-experience.is-busy .flowers-trigger,
+.flowers-experience.is-playing .flowers-trigger {
+  cursor: default;
+}
+
+.flowers-hint {
+  position: absolute;
+  left: 50%;
+  bottom: max(30px, 7vh, calc(env(safe-area-inset-bottom, 0px) + 18px));
+  z-index: 4;
+  transform: translateX(-50%);
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #a6a6a6;
+  font: 300 clamp(12px, .92vw, 14px)/1.6 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  letter-spacing: .16em;
+  white-space: nowrap;
+  cursor: pointer;
+  opacity: .7;
+  animation: flowers-breathe 3s ease-in-out infinite;
+  transition: opacity .55s ease, color .25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.flowers-hint:hover {
+  color: #8f8f8f;
+}
+
+.flowers-hint:focus-visible {
+  outline: 1.5px solid rgba(154, 154, 154, .72);
+  outline-offset: 3px;
+}
+
+.flowers-experience.is-busy .flowers-hint,
+.flowers-experience.is-playing .flowers-hint {
+  pointer-events: none;
+  opacity: 0;
+  animation: none;
+}
+
+@keyframes flowers-breathe {
+  0%, 100% { opacity: .48; }
+  50% { opacity: .92; }
+}
+
+.flowers-sound {
+  position: absolute;
+  top: max(72px, calc(env(safe-area-inset-top, 0px) + 70px));
+  right: clamp(18px, 4vw, 58px);
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid rgba(150, 150, 150, .22);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .72);
+  color: #ababab;
+  box-shadow: 0 5px 20px rgba(60, 60, 60, .06);
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: color .25s ease, border-color .25s ease, background-color .25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.flowers-sound:hover {
+  color: #858585;
+  border-color: rgba(130, 130, 130, .34);
+  background: rgba(255, 255, 255, .94);
+}
+
+.flowers-sound:focus-visible {
+  outline: 1.5px solid rgba(135, 135, 135, .72);
+  outline-offset: 4px;
+}
+
+.flowers-sound svg {
+  display: block;
+  width: 23px;
+  height: 23px;
+  transform-origin: 50% 50%;
+  pointer-events: none;
+}
+
+.flowers-sound.is-audio-active svg {
+  animation: flowers-spin 6.5s linear infinite;
+}
+
+.flowers-sound.is-muted {
+  color: #c2c2c2;
+}
+
+.flowers-sound.is-muted::after {
+  content: "";
+  position: absolute;
+  width: 23px;
+  height: 1px;
+  border-radius: 1px;
+  background: currentColor;
+  transform: rotate(-43deg);
+  pointer-events: none;
+}
+
+@keyframes flowers-spin {
+  to { transform: rotate(-360deg); }
+}
+
+/* 白底首屏上的导航保持原有结构，仅提高顶部状态的可读性。 */
+body.home-flowers #navbar:not(.top-nav-collapse):not(.navbar-col-show) {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+body.home-flowers #navbar:not(.top-nav-collapse):not(.navbar-col-show) .navbar-brand,
+body.home-flowers #navbar:not(.top-nav-collapse):not(.navbar-col-show) .nav-link,
+body.home-flowers #navbar:not(.top-nav-collapse):not(.navbar-col-show) .dropdown-toggle {
+  color: #858585 !important;
+  text-shadow: none !important;
+}
+
+body.home-flowers #navbar:not(.top-nav-collapse):not(.navbar-col-show) .nav-link:hover,
+body.home-flowers #navbar:not(.top-nav-collapse):not(.navbar-col-show) .nav-link:focus {
+  color: #555 !important;
+}
+
+body.home-flowers #navbar:not(.top-nav-collapse):not(.navbar-col-show) .navbar-toggler .animated-icon span {
+  background-color: #858585;
+}
+
+@supports (height: 100dvh) {
+  .flowers-frame {
+    width: min(100%, 56.25dvh);
+    height: min(100%, 177.7778vw);
+  }
+}
+
+@media (max-width: 991px) {
+  body.home-flowers #navbar .navbar-collapse {
+    background: rgba(255, 255, 255, .97);
+    border: 1px solid rgba(120, 120, 120, .12);
+    border-radius: 10px;
+    box-shadow: 0 12px 34px rgba(50, 50, 50, .08);
+  }
+}
+
+@media (max-width: 480px) {
+  .flowers-hint {
+    letter-spacing: .13em;
+  }
+
+  .flowers-sound {
+    right: 18px;
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (max-height: 460px) and (orientation: landscape) {
+  .flowers-hint {
+    bottom: max(20px, calc(env(safe-area-inset-bottom, 0px) + 12px));
+  }
+
+  .flowers-sound {
+    top: max(58px, calc(env(safe-area-inset-top, 0px) + 54px));
+    width: 38px;
+    height: 38px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flowers-hint,
+  .flowers-sound.is-audio-active svg {
+    animation: none !important;
+  }
+
+  .flowers-hint {
+    opacity: .72;
+  }
+
+  .flowers-hint,
+  .flowers-sound,
+  .flowers-sound svg {
+    transition: none !important;
+  }
+}

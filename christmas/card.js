@@ -320,6 +320,7 @@ function localMedia(s){
 }
 photos.push(...defaultPhotos.filter(localMedia));chooseInitialCover();syncAlbum();
 const audio=$('bgm');let musicUrl='';
+let entryMusicPending=false;
 function icon(id,symbol,label){
   $(id).querySelector('use').setAttribute('href','#i-'+symbol);$(id).setAttribute('aria-label',label);$(id).title=label;
 }
@@ -334,7 +335,12 @@ function tryPlay(){
   });
 }
 function mute(on){audio.muted=on;icon('mute',on?'silent':'sound',on?'取消静音':'静音')}
-audio.addEventListener('play',playback);audio.addEventListener('pause',playback);
+function playPendingEntryMusic(){
+  if(!entryMusicPending)return;
+  entryMusicPending=false;
+  if(audio.paused&&!audio.error)tryPlay();
+}
+audio.addEventListener('play',()=>{entryMusicPending=false;playback()});audio.addEventListener('pause',playback);
 audio.addEventListener('error',()=>{playback();toast('音乐暂时没加载好，请再点一次播放')});
 $('selectMusic').onclick=()=>{toggleOptions(false);$('sound').click()};
 $('sound').onchange=e=>{
@@ -346,6 +352,8 @@ $('sound').onchange=e=>{
 $('play').onclick=()=>{toggleOptions(false);if(!audio.getAttribute('src'))$('sound').click();else if(audio.paused){if(audio.error){audio.load()}tryPlay()}else audio.pause()};
 $('mute').onclick=()=>mute(!audio.muted);
 if(localMedia(defaultBgm))audio.src=defaultBgm;
+// 进入圣诞树页面即尝试播放；若浏览器限制，首次点击圣诞树时会再次启动。
+if(audio.getAttribute('src')){entryMusicPending=true;tryPlay()}
 
 // 不依赖摄像头的鼠标和触控操作
 $('fist').onclick=()=>shape(false);$('palm').onclick=()=>shape(true);
@@ -372,15 +380,15 @@ function endDrag(){
   }else lastTap={time:now,x:p.x,y:p.y};
 }
 if(window.PointerEvent){
-  scene.onpointerdown=e=>{if(!e.isPrimary||e.button!==0||document.body.classList.contains('memoriesOpen'))return;startDrag(e.clientX,e.clientY);if(scene.setPointerCapture){try{scene.setPointerCapture(e.pointerId)}catch(_){}}};
+  scene.onpointerdown=e=>{if(!e.isPrimary||e.button!==0||document.body.classList.contains('memoriesOpen'))return;playPendingEntryMusic();startDrag(e.clientX,e.clientY);if(scene.setPointerCapture){try{scene.setPointerCapture(e.pointerId)}catch(_){}}};
   scene.onpointermove=e=>{if(e.isPrimary)moveDrag(e.clientX,e.clientY)};
   scene.onpointerup=e=>{if(e.isPrimary)endDrag()};
   scene.onpointercancel=()=>{pointer=null;lastTap=null};
 }else{
-  scene.ontouchstart=e=>startDrag(e.touches[0].clientX,e.touches[0].clientY);
+  scene.ontouchstart=e=>{playPendingEntryMusic();startDrag(e.touches[0].clientX,e.touches[0].clientY)};
   scene.ontouchmove=e=>{e.preventDefault();moveDrag(e.touches[0].clientX,e.touches[0].clientY)};
   scene.ontouchend=endDrag;scene.ontouchcancel=()=>pointer=null;
-  scene.onmousedown=e=>startDrag(e.clientX,e.clientY);window.onmousemove=e=>moveDrag(e.clientX,e.clientY);window.onmouseup=endDrag;
+  scene.onmousedown=e=>{playPendingEntryMusic();startDrag(e.clientX,e.clientY)};window.onmousemove=e=>moveDrag(e.clientX,e.clientY);window.onmouseup=endDrag;
 }
 $('dismiss').onclick=()=>{$('alertBox').hidden=true;$('camera').focus()};
 document.addEventListener('keydown',e=>{
